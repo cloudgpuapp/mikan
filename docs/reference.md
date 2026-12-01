@@ -7,9 +7,13 @@
 | Command | What it does | Main flags |
 |---|---|---|
 | `mikan-eval report` | Pre-registered test for one teacher/student pair; writes `report.json` and `report.md` | `--task`, `--gold`, `--a` (teacher preds), `--b` (student preds), `--a-name`, `--b-name`, `--out`, `--labels` (override), `--examples` |
-| `mikan-eval power` | Analytic and simulated power for a golden-set size | `--n`, `--disagreement`, `--delta`, `--true-diff`, `--confidence`, `--target-power`, `--sims`, `--seed` |
+| `mikan-eval power` | Analytic and simulated power for a golden-set size | `--n`, `--disagreement`, `--delta`, `--true-diff`, `--confidence`, `--target-power`, `--sims`, `--seed`, `--json` |
 | `mikan-eval selfcheck` | Pass rates for synthetic students with known gaps around δ | `--n`, `--disagreement`, `--delta`, `--datasets`, `--boot`, `--seed` |
 | `python -m mikan.eval.sweep` | `report` for every run folder against one teacher, plus `summary.md` / `summary.json` | `--task`, `--gold`, `--teacher` (run folder), `--runs` (folder of run folders), `--out` |
+
+For scripted power sweeps, add `--json` to write one object with the inputs,
+`analytic_power`, `simulated_power`, and `min_detectable_margin`.
+The object includes `required_n` only when the margin exceeds the assumed true gap.
 
 ### Data (CPU)
 
